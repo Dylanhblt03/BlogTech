@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Dashboard Admin</h1>
+    <p>Bienvenue {{ app.user.email }}</p>
+    <a href="{{ path('admin_category_index') }}" class="btn btn-primary">Gérer les catégories</a>
+    <a href="{{ path('admin_article_index') }}" class="btn btn-primary ms-2">Gérer les articles</a>
+    <a href="{{ path('admin_comment_index') }}" class="btn btn-primary ms-2">Modérer les commentaires</a>
+    <a href="{{ path('app_logout') }}" class="btn btn-danger ms-2">Se déconnecter</a>
+</div>
+{% endblock %}

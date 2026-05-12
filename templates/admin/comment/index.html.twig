@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commentaires{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <a href="{{ path('app_admin') }}" class="btn btn-secondary mb-3">← Dashboard</a>
+    <h1>Commentaires</h1>
+
+    <table class="table table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Contenu</th>
+                <th>Auteur</th>
+                <th>Article</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comment in comments %}
+            <tr>
+                <td>{{ comment.content }}</td>
+                <td>{{ comment.author ? comment.author.username : '-' }}</td>
+                <td>{{ comment.article ? comment.article.title : '-' }}</td>
+                <td
+                    data-controller="toggle-status"
+                    data-toggle-status-url-value="{{ path('toggle_status', {id: comment.id}) }}"
+                >
+                    <button
+                        class="btn btn-sm {{ comment.approved ? 'btn-success' : 'btn-warning' }}"
+                        data-action="click->toggle-status#toggle"
+                    >
+                        {{ comment.approved ? 'Approuvé' : 'En attente' }}
+                    </button>
+                </td>
+                <td>
+                    <form method="post" action="{{ path('admin_comment_delete', {id: comment.id}) }}" onsubmit="return confirm('Supprimer ce commentaire ?')">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ comment.id) }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">Aucun commentaire.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

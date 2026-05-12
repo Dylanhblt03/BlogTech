@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Catégories</h1>
+    <ul class="list-group mt-3">
+        {% for category in categories %}
+            <li class="list-group-item">
+                <a href="{{ path('app_category', {slug: category.slug}) }}">{{ category.name }}</a>
+            </li>
+        {% else %}
+            <li class="list-group-item">Aucune catégorie.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

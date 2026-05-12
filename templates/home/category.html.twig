@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ category.name }}</h1>
+    <div class="mt-3">
+        {% for article in category.articles %}
+            {% if article.status.value == 'published' %}
+                {{ include('_article.html.twig') }}
+            {% endif %}
+        {% else %}
+            <p>Aucun article dans cette catégorie.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
